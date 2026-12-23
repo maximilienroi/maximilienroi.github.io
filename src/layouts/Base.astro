@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const home = new URL(base, Astro.site);
 // Each page points to itself, so Google and link previews treat it as its own page.
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
-const ogImage = new URL(`${base}og.png`, Astro.site);
+const ogImage = new URL(`${base}og.jpg`, Astro.site);
 
 const person = {
   '@context': 'https://schema.org',

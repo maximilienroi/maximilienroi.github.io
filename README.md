@@ -118,4 +118,4 @@ NOTION_TOKEN=... npm run sync   # récupère Notion à la main
 - Version française : ajouter `src/content/site/fr.json`, les dossiers `entries/fr/` et `log/fr/`,
   et une page `src/pages/fr/index.astro` contenant `<Home lang="fr" />`.
 - `node scripts/screenshots.mjs` : captures d'écran sur ordinateur et mobile, en clair et en sombre.
-- `node scripts/brand/make-images.mjs` : régénère l'image de partage (`public/og.png`) et les icônes.
+- `node scripts/brand/make-images.mjs` : régénère l'image de partage (`public/og.jpg`) et les icônes.
