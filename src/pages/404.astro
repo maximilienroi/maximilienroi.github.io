@@ -1,0 +1,12 @@
+---
+import Shell from '../components/Shell.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../content/site/en.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Shell title={`Page not found, ${site.name}`} noindex>
+  <PageHead title="Page not found" lead="This page doesn’t exist, or it has moved. The menu above goes everywhere on the site." />
+  <a class="button button--solid" href={base}>Back to the home page</a>
+</Shell>

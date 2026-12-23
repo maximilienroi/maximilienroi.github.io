@@ -47,6 +47,12 @@ const education = entries.filter((e) => e.data.section === 'education');
         <dt class="ui soft">{site.ui.languages}</dt>
         <dd>{site.languages}</dd>
       </div>
+      {site.details.map((d) => (
+        <div>
+          <dt class="ui soft">{d.label}</dt>
+          <dd>{d.text}</dd>
+        </div>
+      ))}
     </dl>
   </Section>
 </Shell>

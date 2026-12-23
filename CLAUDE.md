@@ -8,6 +8,8 @@ Portfolio site for Maximilien Roi (artist name MAXRØ, always uppercase with Ø)
 - Photos: Notion "Photo" column, or repo files listed in `src/data/media.ts` (hero photo, left-column media per section, extra media per entry/log row matched by title). Repo images go in `src/assets/media/`, videos in `public/media/`. Keep alt text factual.
 - Sub-categories inside a section: `groups` in `en.json` (entry titles; unlisted entries fall into the last group).
 - Music Society log rows: Notion Title = heading, Text = body, Order = position (oldest first).
+- Long entries show their first paragraph, the rest opens with Read more (`Story.astro`): put what Max did in the first paragraph.
+- Home "Listen and watch" videos: `homeMediaAll` in `src/data/media.ts`. DBS, software and memberships: `details` in `en.json`.
 - CV: `public/cv/Maximilien-Roi-CV.pdf` (Download CV buttons in hero and contact).
 
 ## Writing rules (from Maximilien)

@@ -53,8 +53,10 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
     // The button plays with sound; hovering only previews silently.
     toggle.addEventListener('click', () => {
       if (video.paused || (!silent && video.muted)) {
+        // One video at a time, so two performances never overlap.
+        for (const other of document.querySelectorAll('video')) if (other !== video) other.pause();
         if (!silent) video.muted = false;
-        video.play();
+        video.play().catch(() => {});
       } else video.pause();
     });
 
@@ -85,8 +87,11 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
     document.addEventListener('fullscreenchange', leave);
     video.addEventListener('webkitendfullscreen', () => (video.controls = false));
     if (canHover) {
-      fig.addEventListener('pointerenter', () => video.play());
-      fig.addEventListener('pointerleave', () => video.pause());
+      fig.addEventListener('pointerenter', () => video.play().catch(() => {}));
+      // Moving the mouse away stops a silent preview, never a video someone is listening to.
+      fig.addEventListener('pointerleave', () => {
+        if (video.muted) video.pause();
+      });
     } else {
       video.addEventListener('click', () => {
         if (!silent) video.muted = false;

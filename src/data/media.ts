@@ -56,6 +56,31 @@ export const skillMedia: Record<string, { image: ImageMetadata | undefined; alt:
   community: { image: sessionBandPoster, alt: 'A band on stage at The Session, with Maximilien on keys' },
 };
 
+// Home page: a few things to play straight away.
+const homeMediaAll: Media[] = [
+  {
+    kind: 'video',
+    src: 'media/session-poison.mp4',
+    poster: sessionPoisonPoster,
+    alt: 'Poison performed on stage at The Session, with Maximilien on keys, a singer and a drummer',
+    caption: 'Poison, live at The Session, with me on keys.',
+  },
+  {
+    kind: 'video',
+    src: 'media/nardis.mp4',
+    poster: nardisPoster,
+    alt: 'Maximilien playing Nardis on a grand piano for a video series on famous pieces',
+    caption: 'Nardis, on a grand piano.',
+  },
+  {
+    kind: 'video',
+    src: 'media/steal-these-chords-17.mp4',
+    poster: stealPoster,
+    alt: 'A Steal These Chords video: chords shown as falling notes above a keyboard, with hands playing',
+    caption: 'Steal These Chords, part 17.',
+  },
+];
+
 // Shown under each section's title, in the left column.
 const railMediaAll: Record<string, Media[]> = {
   production: [
@@ -212,4 +237,5 @@ const present = (list: Media[] = []) => list.filter((m) => (m.kind === 'image' ?
 export const railMedia: Record<string, Media[]> = Object.fromEntries(
   Object.entries(railMediaAll).map(([k, v]) => [k, present(v)]),
 );
+export const homeMedia: Media[] = present(homeMediaAll);
 export const mediaFor = (title: string) => present(entryMediaAll[title.trim()]);

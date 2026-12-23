@@ -13,6 +13,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  // Loads the next page when a link is pointed at, so moving around feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [sitemap(), autolink()],
   build: { inlineStylesheets: 'always' },
   image: { layout: 'constrained', responsiveStyles: true },

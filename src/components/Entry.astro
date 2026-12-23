@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
+import Story from './Story.astro';
 import Photo from './Photo.astro';
 import Video from './Video.astro';
 import AudioPlayer from './AudioPlayer.astro';
@@ -20,7 +20,7 @@ interface Props {
 
 const { entry, ui, compact = false, excerpt = false, more } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
+const curly = (s: string) => s.replace(/'/g, '’');
 const hasBody = Boolean(entry.body?.trim());
 const paragraphs = (entry.body ?? '').trim().split(/\n\s*\n/).filter(Boolean);
 const showMore = excerpt && more && paragraphs.length > 1;
@@ -33,12 +33,12 @@ const where = [d.where, d.university ? `(${ui.universityProject})` : null].filte
   <p class="entry-dates ui soft">{d.dates}</p>
 
   <div class="entry-main">
-    <h3 class="entry-title">{d.title}</h3>
-    {where && <p class="entry-where">{where}</p>}
+    <h3 class="entry-title">{curly(d.title)}</h3>
+    {where && <p class="entry-where">{curly(where)}</p>}
     {
       hasBody && (
         <div class="entry-body">
-          {excerpt ? <p>{paragraphs[0]}</p> : <Content />}
+          {excerpt ? <p>{paragraphs[0]}</p> : <Story html={entry.rendered?.html ?? ''} title={d.title} />}
           {showMore && (
             <p class="entry-more ui">
               <a href={more}>Read more about {d.title}</a>

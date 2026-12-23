@@ -13,10 +13,10 @@ interface Props {
 const { media, sizes, strip = false } = Astro.props;
 const meta = media.kind === 'video' ? media.poster : media.image;
 const ratio = meta ? meta.width / meta.height : 1;
-const style = strip ? `width: min(100%, calc(var(--strip) * ${ratio.toFixed(4)}));` : undefined;
+const style = strip ? `--ratio: ${ratio.toFixed(4)};` : undefined;
 ---
 
-<figure class:list={['media-figure', { 'media-figure--strip': strip }]} style={style}>
+<figure class:list={['media-figure', { 'media-figure--strip': strip, 'media-figure--wide': strip && ratio > 1.05 }]} style={style}>
   {
     media.kind === 'video' ? (
       <Video src={media.src} poster={media.poster} label={media.alt} silent={media.silent} />
@@ -28,8 +28,22 @@ const style = strip ? `width: min(100%, calc(var(--strip) * ${ratio.toFixed(4)})
 </figure>
 
 <style>
+  /* Widths follow each item's shape, so a row fills the page at one height. */
   .media-figure--strip {
-    flex: 0 0 auto;
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    max-width: calc(var(--strip) * var(--ratio));
+  }
+
+  /* On a phone, wide videos take the whole row and tall ones sit side by side. */
+  @media (max-width: 52rem) {
+    .media-figure--strip {
+      flex: var(--ratio) 1 calc(var(--ratio) * 20%);
+      max-width: none;
+    }
+    .media-figure--wide {
+      flex-basis: 100%;
+    }
   }
 
   .media-figure--strip :global(.video) {

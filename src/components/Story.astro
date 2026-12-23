@@ -1,0 +1,75 @@
+---
+// An entry's text: the first paragraph shows, longer stories open on demand.
+interface Props {
+  html: string;
+  title: string;
+}
+
+const { html, title } = Astro.props;
+const cut = html.indexOf('</p>') + 4;
+const first = html.slice(0, cut);
+const rest = html.slice(cut).trim();
+// A short second paragraph is not worth a click.
+const long = rest.replace(/<[^>]+>/g, '').length > 220;
+---
+
+{
+  long ? (
+    <>
+      <Fragment set:html={first} />
+      <details class="story">
+        <summary class="ui">
+          <span class="story-more">Read more<span class="visually-hidden"> about {title}</span></span>
+          <span class="story-less">Show less</span>
+        </summary>
+        <div class="story-rest" set:html={rest} />
+      </details>
+    </>
+  ) : (
+    <Fragment set:html={html} />
+  )
+}
+
+<style>
+  .story {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .story summary {
+    display: inline-block;
+    padding-block: 0.7rem;
+    color: var(--violet);
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .story summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .story-less,
+  .story[open] .story-more {
+    display: none;
+  }
+
+  .story[open] .story-less {
+    display: inline;
+  }
+
+  .story-rest :global(p + p) {
+    margin-top: 0.6em;
+  }
+
+  @media print {
+    .story::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+  }
+</style>

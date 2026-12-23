@@ -9,6 +9,6 @@ links:
   - { label: "Felt Like Home on Spotify", url: "https://open.spotify.com/artist/2ooMYpwNYzueECPHxzqAnb" }
   - { label: "@felt_like_h0me on Instagram", url: "https://www.instagram.com/felt_like_h0me/" }
 ---
-Felt Like Home is an EP made by a collective of eight students on my course and released on 24 April 2026. Each track looks at the same childhood feeling through a different style.
+An EP made by eight students on my course and released on 24 April 2026. I coordinated it from the first writing sessions to the release, mixed and mastered every track so it holds together as one record, and wrote and produced two of the tracks, Fl0at and where?.
 
-I coordinated the project from the first writing sessions to the release, mixed and mastered every track so the EP holds together as one record, and looked after the project's social media. I also wrote and produced two of the tracks, Fl0at and where?.
+Each track looks at the same childhood feeling through a different style. I also looked after the project's social media.

@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { render } from 'astro:content';
+import Story from './Story.astro';
 import Photo from './Photo.astro';
 import MediaFigure from './MediaFigure.astro';
 import { mediaFor } from '../data/media';
@@ -20,22 +20,21 @@ const fmt = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
   year: 'numeric',
   timeZone: 'UTC',
 });
-const rows = await Promise.all(
-  items.map(async (item) => ({ item, extra: mediaFor(item.data.title ?? ''), ...(await render(item)) })),
-);
+const rows = items.map((item) => ({ item, extra: mediaFor(item.data.title ?? '') }));
+const curly = (s: string) => s.replace(/'/g, '’');
 ---
 
 <ol class="log">
   {
-    rows.map(({ item, extra, Content }) => (
-      <li class="log-row" id={item.data.title ? slug(item.data.title) : undefined}>
+    rows.map(({ item, extra }) => (
+      <li class:list={['log-row', { 'log-row--media': item.data.image || extra.length > 0 }]} id={item.data.title ? slug(item.data.title) : undefined}>
         <time class="log-date ui soft" datetime={item.data.date.toISOString().slice(0, 10)}>
           {item.data.dateLabel ?? fmt.format(item.data.date).replace('Sept', 'Sep')}
         </time>
         <div class="log-main">
-          {item.data.title && <h3 class="log-title">{item.data.title}</h3>}
+          {item.data.title && <h3 class="log-title">{curly(item.data.title)}</h3>}
           <div class="log-text">
-            {excerpt ? <p>{(item.body ?? '').trim().split(/\n\s*\n/)[0]}</p> : <Content />}
+            {excerpt ? <p>{(item.body ?? '').trim().split(/\n\s*\n/)[0]}</p> : <Story html={item.rendered?.html ?? ''} title={item.data.title ?? ''} />}
             {excerpt && more && item.data.title && (item.body ?? '').trim().split(/\n\s*\n/).length > 1 && (
               <p class="log-more ui">
                 <a href={`${more}#${slug(item.data.title)}`}>Read more about {item.data.title.replace(/:.*/, '')}</a>
@@ -47,17 +46,17 @@ const rows = await Promise.all(
               {item.data.link.label}
             </a>
           )}
-          {(item.data.image || extra.length > 0) && (
-            <div class="log-media">
-              {item.data.image && (
-                <Photo image={item.data.image} alt={item.data.imageAlt ?? ''} sizes="(max-width: 36rem) 100vw, 32rem" />
-              )}
-              {extra.map((m) => (
-                <MediaFigure media={m} sizes="(max-width: 36rem) 100vw, 32rem" />
-              ))}
-            </div>
-          )}
         </div>
+        {(item.data.image || extra.length > 0) && (
+          <div class="log-media">
+            {item.data.image && (
+              <Photo image={item.data.image} alt={item.data.imageAlt ?? ''} sizes="(max-width: 64rem) 100vw, 20rem" />
+            )}
+            {extra.map((m) => (
+              <MediaFigure media={m} sizes="(max-width: 64rem) 100vw, 20rem" />
+            ))}
+          </div>
+        )}
       </li>
     ))
   }
@@ -124,15 +123,35 @@ const rows = await Promise.all(
 
   .log-media {
     display: grid;
+    align-self: start;
     gap: 1rem;
-    margin-top: 1.25rem;
-    max-width: 32rem;
+  }
+
+  /* The picture sits beside the text, like on the other pages. */
+  .log-row--media {
+    grid-template-columns: var(--dates) minmax(0, 42rem) minmax(0, 20rem);
+    justify-content: space-between;
+  }
+
+  @media (max-width: 64rem) {
+    .log-row--media {
+      grid-template-columns: var(--dates) minmax(0, 1fr);
+    }
+    .log-media {
+      grid-column: 2;
+      margin-top: 1.25rem;
+      max-width: 24rem;
+    }
   }
 
   @media (max-width: 36rem) {
-    .log-row {
+    .log-row,
+    .log-row--media {
       grid-template-columns: 1fr;
       row-gap: 0.35rem;
+    }
+    .log-media {
+      grid-column: 1;
     }
     .log-date {
       padding-top: 0;

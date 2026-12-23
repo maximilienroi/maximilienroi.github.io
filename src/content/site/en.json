@@ -4,8 +4,8 @@
   "artistName": "MAXRØ",
   "title": "Maximilien Roi (MAXRØ), pianist and producer in London",
   "description": "Pianist and producer in London (MAXRØ), studying Music Production, Performance and Business at the University of Westminster and co-founder of the Westminster Music Society. Open to part-time work and internships.",
-  "intro": "Pianist and producer in London, in my second year of Music Production, Performance and Business at the University of Westminster. I release music as MAXRØ, make piano videos on social media, and co-founded the university's Music Society, because most of what I enjoy comes back to bringing people together around music.",
-  "lookingFor": "I'm looking for part-time work or an internship as a studio assistant, producer or piano teacher, or in social media and events, while I build a freelance career across production, performance and teaching.",
+  "intro": "Pianist and producer in London, in my second year of Music Production, Performance and Business at the University of Westminster. I release music as MAXRØ, make piano videos on social media, and co-founded the university’s Music Society, because most of what I enjoy comes back to bringing people together around music.",
+  "lookingFor": "I’m looking for part-time work or an internship as a studio assistant, producer or piano teacher, or in social media and events, while I build a freelance career across production, performance and teaching.",
   "email": "maximilienroi@icloud.com",
   "location": "London",
   "languages": "French (native), English (fluent), Spanish (basic).",
@@ -67,7 +67,7 @@
     },
     "piano": {
       "title": "Piano & teaching",
-      "intro": "I've played the piano on and off for 14 years. Today I mostly play jazz, compose and improvise, and I've taught beginners online. This term I've also started learning the drums and the guitar.",
+      "intro": "I’ve played the piano on and off for 14 years. Today I play a bit of everything, compose and improvise, and I’ve taught beginners online. This term I’ve also started learning the drums and the guitar.",
       "groups": [
         {
           "title": "Playing",
@@ -86,19 +86,19 @@
     },
     "social": {
       "title": "Social media",
-      "intro": "I share piano and music theory on TikTok, Instagram, YouTube and Facebook, and I've run the social media for a podcast as a university project."
+      "intro": "I share piano and music theory on TikTok, Instagram, YouTube and Facebook, and I’ve run the social media for a podcast as a university project."
     },
     "society": {
       "title": "Music Society & events",
-      "intro": "I co-founded the Westminster Music Society with Jasper Hazel in September 2026, and it became an official society in October. I'm President, Jasper is Vice-President and Bradley Fletcher is Treasurer.\n\nThe idea is simple: get music students from every year and course to meet, play and make things together, and make everyone feel welcome doing it. Here is what we've done so far, month by month."
+      "intro": "I co-founded the Westminster Music Society with Jasper Hazel in September 2026, and it became an official society in October. I’m President, Jasper is Vice-President and Bradley Fletcher is Treasurer.\n\nThe idea is simple: get music students from every year and course to meet, play and make things together, and make everyone feel welcome doing it. Here is what we’ve done so far, month by month."
     },
     "education": {
       "title": "Education",
       "intro": "A music degree in London, after a BTEC in Music Production in Kent."
     },
     "also": {
-      "title": "Also",
-      "intro": "The system I use to stay organised, and the work I've done outside music, from fine-dining restaurants to a library in France.",
+      "title": "Outside music",
+      "intro": "The system I use to stay organised, and the work I’ve done outside music, from fine-dining restaurants to a library in France.",
       "groups": [
         {
           "title": "How I organise my work",
@@ -185,8 +185,8 @@
         "key": "piano",
         "title": "Piano & teaching",
         "path": "piano/",
-        "line": "I started the piano at five, and these days I mostly play jazz, improvise and compose.",
-        "proof": "I've taught beginners online, building each lesson around the songs they wanted to play."
+        "line": "I started the piano at five. These days I play a bit of everything, and I spend a lot of time improvising and composing.",
+        "proof": "I’ve taught beginners online, building each lesson around the songs they wanted to play."
       },
       {
         "key": "content",
@@ -200,12 +200,14 @@
         "title": "Events & community",
         "path": "community/",
         "line": "I co-founded the Westminster Music Society, and I help run The Session.",
-        "proof": "Around 200 students joined the society's community in its first two months."
+        "proof": "Around 200 students joined the society’s community in its first two months."
       }
     ],
-    "openTitle": "What I'm looking for",
-    "open": "Studio internships and assistant roles, new piano students, keys for other artists, live or in the studio, and help with music social media or production.",
-    "contactTitle": "Get in touch"
+    "openTitle": "What I’m looking for",
+    "open": "I’m looking for a studio internship or assistant role, new piano students, artists who need keys live or in the studio, and music projects that need help with social media or production.",
+    "contactTitle": "Get in touch",
+    "listenTitle": "Listen and watch",
+    "listenMusic": "Play my music as MAXRØ"
   },
   "pages": {
     "production": {
@@ -215,28 +217,31 @@
       "lead2": "",
       "proofsTitle": "Selected work",
       "items": [
-        "MAXRØ",
         "Felt Like Home EP",
-        "Behind the fence",
-        "??¿",
-        "perdu",
+        "MAXRØ",
+        "Solstice",
+        "Recording sessions for friends",
         "Soundtrack for a short film",
-        "Solstice"
+        "Soundworlds sample pack",
+        "Behind the fence",
+        "perdu",
+        "??¿"
       ],
       "sections": [
         "production"
       ],
       "media": "production",
-      "close": "I'm open to studio internships and assistant roles, and to production or mixing collaborations."
+      "close": "I’m open to studio internships and assistant roles, and to production or mixing collaborations."
     },
     "piano": {
       "title": "Piano & teaching",
       "description": "Piano playing and teaching by Maximilien Roi, a pianist and producer in London.",
       "lead": "Playing, composing and teaching, and lately learning the instruments around the piano too.",
-      "lead2": "",
+      "lead2": "I hold an Enhanced DBS certificate, registered with the DBS Update Service, and I’m a member of the Musicians’ Union.",
       "proofsTitle": "Playing and teaching",
       "items": [
         "Piano tutor",
+        "Keys in Tarka's live band",
         "Playing the piano",
         "Drums and guitar"
       ],
@@ -244,7 +249,7 @@
         "piano"
       ],
       "media": "piano",
-      "close": "I'm taking on new piano students, and I'm happy to play keys for other artists, live or in the studio."
+      "close": "I’m taking on new piano students, and I’m happy to play keys for other artists, live or in the studio."
     },
     "content": {
       "title": "Content creation",
@@ -260,21 +265,36 @@
         "social"
       ],
       "media": "social",
-      "close": "I'm open to helping music artists and projects with their social media."
+      "close": "I’m open to helping music artists and projects with their social media."
     },
     "community": {
       "title": "Events & community",
       "description": "The Westminster Music Society, co-founded by Maximilien Roi, and The Session.",
-      "lead": "Bringing music students together at Westminster. I'm President of the Music Society, with Jasper Hazel as Vice-President and Bradley Fletcher as Treasurer.",
+      "lead": "Bringing music students together at Westminster. I’m President of the Music Society, with Jasper Hazel as Vice-President and Bradley Fletcher as Treasurer.",
       "lead2": "",
-      "proofsTitle": "What we've done so far",
+      "proofsTitle": "What we’ve done so far",
       "media": "society",
-      "close": "If you'd like to work together on an event or a music project, I'd be glad to hear from you."
+      "close": "If you’d like to work together on an event or a music project, I’d be glad to hear from you.",
+      "closeTitle": "Work together"
     },
     "about": {
       "title": "About",
       "description": "About Maximilien Roi: studies, work and how I organise my work.",
-      "lead": "Where I've studied, the work I've done outside music, and how I keep it all organised."
+      "lead": "I’m French, I live in London, and most of what I enjoy comes back to bringing people together around music. Here is where I’ve studied, the work I’ve done outside music, and how I keep it all organised."
     }
-  }
+  },
+  "details": [
+    {
+      "label": "Software",
+      "text": "Logic Pro, Vital, CapCut, Google Workspace, Notion, Obsidian and Claude."
+    },
+    {
+      "label": "DBS",
+      "text": "Enhanced DBS certificate (2026), registered with the DBS Update Service."
+    },
+    {
+      "label": "Member of",
+      "text": "The Musicians’ Union."
+    }
+  ]
 }

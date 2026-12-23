@@ -3,8 +3,10 @@ import { existsSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import Shell from './Shell.astro';
 import CopyEmail from './CopyEmail.astro';
+import MediaFigure from './MediaFigure.astro';
+import SpotifyEmbed from './SpotifyEmbed.astro';
 import site from '../content/site/en.json';
-import { portraitPhoto, skillMedia } from '../data/media';
+import { homeMedia, portraitPhoto, skillMedia } from '../data/media';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const hasCv = existsSync(`${process.cwd()}/public/${site.cv.file}`);
@@ -35,6 +37,7 @@ const h = site.home;
 
     <div class="intro-text">
       <p class="intro-lede">{h.intro}</p>
+      <p class="intro-open">{h.open}</p>
       <div class="intro-actions">
         <CopyEmail email={site.email} label={site.ui.copyEmail} done={site.ui.copied} solid />
         {hasCv && <a class="button" href={`${base}${site.cv.file}`} download>{site.cv.label}</a>}
@@ -42,6 +45,16 @@ const h = site.home;
       </div>
     </div>
   </header>
+
+  <section class="listen" aria-labelledby="listen-title">
+    <h2 class="skills-title" id="listen-title">{h.listenTitle}</h2>
+    <div class="listen-strip">
+      {homeMedia.map((m) => (
+        <MediaFigure media={m} strip />
+      ))}
+    </div>
+    <SpotifyEmbed src={site.listen.url} title={site.artistName} label={h.listenMusic} />
+  </section>
 
   <section class="skills" aria-labelledby="skills-title">
     <h2 class="skills-title" id="skills-title">{h.doTitle}</h2>
@@ -76,10 +89,6 @@ const h = site.home;
     </ul>
   </section>
 
-  <section class="open" aria-labelledby="open-title">
-    <h2 class="open-title" id="open-title">{h.openTitle}</h2>
-    <p class="open-text">{h.open}</p>
-  </section>
 </Shell>
 
 <style>
@@ -93,7 +102,7 @@ const h = site.home;
     grid-template-rows: auto 1fr;
     column-gap: var(--gutter);
     align-items: start;
-    padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
   }
 
   .intro-name {
@@ -133,6 +142,12 @@ const h = site.home;
     text-wrap: pretty;
   }
 
+  .intro-open {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
   .intro-actions {
     display: flex;
     flex-wrap: wrap;
@@ -162,13 +177,29 @@ const h = site.home;
   }
 
   /* What I do: four rows, each a link to its own page. */
-  .skills-title,
-  .open-title {
+  .skills-title {
     font-family: var(--display);
     font-size: var(--step-1);
     font-weight: 600;
     color: var(--ink-soft);
     margin-bottom: 1rem;
+  }
+
+  /* Something to hear straight after the introduction. */
+  .listen {
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+  }
+
+  .listen-strip {
+    --strip: 26rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  @media (max-width: 52rem) {
+    .listen-strip {
+      flex-wrap: wrap;
+    }
   }
 
   .skill-list {
@@ -266,17 +297,6 @@ const h = site.home;
     .skill-image {
       aspect-ratio: 16 / 9;
     }
-  }
-
-  .open {
-    margin-top: clamp(4rem, 8vw, 6rem);
-    max-width: 44rem;
-  }
-
-  .open-text {
-    font-size: var(--step-1);
-    line-height: 1.42;
-    text-wrap: pretty;
   }
 
   /* One arrival: the name opens up, then the rest settles. */
