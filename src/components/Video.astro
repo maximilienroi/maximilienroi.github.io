@@ -34,6 +34,9 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
   // Plays on hover with a mouse, and on tap on a phone.
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // People who ask for less motion get no silent preview, only the button.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   for (const fig of document.querySelectorAll<HTMLElement>('.video')) {
     const video = fig.querySelector('video')!;
     const toggle = fig.querySelector<HTMLButtonElement>('.video-toggle')!;
@@ -41,23 +44,44 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
     const silent = fig.hasAttribute('data-silent');
     const idle = silent ? 'Play' : 'Play with sound';
 
+    const others = () => [...document.querySelectorAll('video')].filter((v) => v !== video);
+
+    // With sound on, the browser's own controls take over, so people can skip ahead.
+    const listen = () => {
+      if (!silent) {
+        video.muted = false;
+        video.controls = true;
+        fig.classList.add('has-controls');
+      }
+      video.play().catch(() => {});
+    };
+
     const sync = () => {
       const playing = !video.paused;
       toggle.textContent = playing && (silent || !video.muted) ? 'Pause' : idle;
       toggle.setAttribute('aria-pressed', String(playing));
       fig.classList.toggle('is-playing', playing);
     };
-    video.addEventListener('play', sync);
+    video.addEventListener('play', () => {
+      sync();
+      // One at a time: whatever starts with sound stops everything else.
+      if (!silent && !video.muted) {
+        for (const o of others()) o.pause();
+        document.querySelectorAll('.spotify.is-open').forEach((el) => el.dispatchEvent(new Event('close-player')));
+      }
+    });
     video.addEventListener('pause', sync);
 
     // The button plays with sound; hovering only previews silently.
     toggle.addEventListener('click', () => {
-      if (video.paused || (!silent && video.muted)) {
-        // One video at a time, so two performances never overlap.
-        for (const other of document.querySelectorAll('video')) if (other !== video) other.pause();
-        if (!silent) video.muted = false;
-        video.play().catch(() => {});
-      } else video.pause();
+      if (silent && !video.paused) {
+        video.pause();
+        return;
+      }
+      for (const o of others()) o.pause();
+      listen();
+      // The button is gone now, so keep the keyboard on the video.
+      if (!silent) video.focus();
     });
 
     // Full screen, with sound and the browser's own controls.
@@ -65,7 +89,7 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
     // that allow it the screen is held in portrait while it plays.
     const portrait = fig.hasAttribute('data-portrait');
     full.addEventListener('click', async () => {
-      if (!silent) video.muted = false;
+      for (const o of others()) o.pause();
       video.controls = true;
       const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
       try {
@@ -76,26 +100,28 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
       }
       const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
       o?.lock?.(portrait ? 'portrait' : 'landscape').catch(() => {});
-      video.play();
+      listen();
     });
     const leave = () => {
       if (!document.fullscreenElement) {
-        video.controls = false;
+        video.controls = fig.classList.contains('has-controls');
         (screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
       }
     };
     document.addEventListener('fullscreenchange', leave);
-    video.addEventListener('webkitendfullscreen', () => (video.controls = false));
+    video.addEventListener('webkitendfullscreen', leave);
     if (canHover) {
-      fig.addEventListener('pointerenter', () => video.play().catch(() => {}));
+      fig.addEventListener('pointerenter', () => {
+        if (!still && !fig.classList.contains('has-controls')) video.play().catch(() => {});
+      });
       // Moving the mouse away stops a silent preview, never a video someone is listening to.
       fig.addEventListener('pointerleave', () => {
         if (video.muted) video.pause();
       });
     } else {
       video.addEventListener('click', () => {
-        if (!silent) video.muted = false;
-        video.paused ? video.play() : video.pause();
+        if (fig.classList.contains('has-controls')) return;
+        video.paused ? listen() : video.pause();
       });
     }
   }
@@ -159,6 +185,11 @@ const boxStyle = `aspect-ratio: ${ratio}; max-width: min(100%, ${(32 * ratio).to
     transition:
       opacity 200ms ease,
       transform 160ms var(--ease-out);
+  }
+
+  .video.has-controls .video-toggle,
+  .video.has-controls .video-full {
+    display: none;
   }
 
   .video-full:active,

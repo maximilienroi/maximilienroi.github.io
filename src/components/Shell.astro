@@ -124,6 +124,16 @@ const year = new Date().getFullYear();
     }
   }
 
+  /* One line on phones, and no jump while the font loads. */
+  @media (min-width: 22rem) and (max-width: 40rem) {
+    .nav-links {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 0 0.5rem;
+      width: 100%;
+    }
+  }
+
   .footer {
     margin-top: clamp(5rem, 10vw, 8rem);
     border-top: 1px solid var(--rule);

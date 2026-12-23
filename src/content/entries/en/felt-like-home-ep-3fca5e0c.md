@@ -5,6 +5,7 @@ where: "Group EP, eight students"
 dates: "Apr 2026"
 sortDate: "2026-04-01"
 university: true
+spotifyEmbed: "https://open.spotify.com/artist/2ooMYpwNYzueECPHxzqAnb"
 links:
   - { label: "Felt Like Home on Spotify", url: "https://open.spotify.com/artist/2ooMYpwNYzueECPHxzqAnb" }
   - { label: "@felt_like_h0me on Instagram", url: "https://www.instagram.com/felt_like_h0me/" }

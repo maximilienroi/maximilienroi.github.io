@@ -218,12 +218,12 @@
       "proofsTitle": "Selected work",
       "items": [
         "Felt Like Home EP",
-        "MAXRØ",
-        "Solstice",
         "Recording sessions for friends",
+        "Solstice",
         "Soundtrack for a short film",
-        "Soundworlds sample pack",
+        "MAXRØ",
         "Behind the fence",
+        "Soundworlds sample pack",
         "perdu",
         "??¿"
       ],
@@ -231,13 +231,14 @@
         "production"
       ],
       "media": "production",
-      "close": "I’m open to studio internships and assistant roles, and to production or mixing collaborations."
+      "close": "I’m open to studio internships and assistant roles, and to production or mixing collaborations.",
+      "metaTitle": "Music production and mixing in London"
     },
     "piano": {
       "title": "Piano & teaching",
-      "description": "Piano playing and teaching by Maximilien Roi, a pianist and producer in London.",
-      "lead": "Playing, composing and teaching, and lately learning the instruments around the piano too.",
-      "lead2": "I hold an Enhanced DBS certificate, registered with the DBS Update Service, and I’m a member of the Musicians’ Union.",
+      "description": "Piano lessons for beginners and keys for artists, by Maximilien Roi in London. Enhanced DBS certificate, Musicians’ Union member.",
+      "lead": "I’ve taught piano to beginners, starting from the songs they wanted to play, and I play keys for other artists.",
+      "lead2": "I hold an Enhanced DBS certificate, registered with the DBS Update Service, and I’m a member of the Musicians’ Union. I’ve also helped run music workshops for children at a library in France.",
       "proofsTitle": "Playing and teaching",
       "items": [
         "Piano tutor",
@@ -249,7 +250,10 @@
         "piano"
       ],
       "media": "piano",
-      "close": "I’m taking on new piano students, and I’m happy to play keys for other artists, live or in the studio."
+      "close": "I’m taking on new piano students. Send me the student’s age, their level and a song they’d like to play. I’m also happy to play keys for other artists, live or in the studio.",
+      "metaTitle": "Piano teacher and keys player in London",
+      "mailLabel": "Email me",
+      "mailSubject": "Piano"
     },
     "content": {
       "title": "Content creation",
@@ -265,17 +269,19 @@
         "social"
       ],
       "media": "social",
-      "close": "I’m open to helping music artists and projects with their social media."
+      "close": "I’m open to helping music artists and projects with their social media.",
+      "metaTitle": "Piano videos and music social media"
     },
     "community": {
       "title": "Events & community",
       "description": "The Westminster Music Society, co-founded by Maximilien Roi, and The Session.",
       "lead": "Bringing music students together at Westminster. I’m President of the Music Society, with Jasper Hazel as Vice-President and Bradley Fletcher as Treasurer.",
-      "lead2": "",
+      "lead2": "Around 200 students joined the society’s community in its first two months. We run a weekly jam, and 50 musicians joined the directory I built in its first month.",
       "proofsTitle": "What we’ve done so far",
       "media": "society",
       "close": "If you’d like to work together on an event or a music project, I’d be glad to hear from you.",
-      "closeTitle": "Work together"
+      "closeTitle": "Work together",
+      "metaTitle": "Music events and community at Westminster"
     },
     "about": {
       "title": "About",

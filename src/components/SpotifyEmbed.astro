@@ -20,7 +20,15 @@ embed.searchParams.set('utm_source', 'generator');
 <script>
   // Spotify's player is heavy, so it only loads when asked for.
   for (const el of document.querySelectorAll<HTMLElement>('.spotify')) {
-    el.querySelector('button')!.addEventListener('click', () => {
+    // Spotify can't be paused from here, so a video with sound closes the player.
+    const button = el.querySelector('button')!;
+    el.addEventListener('close-player', () => {
+      el.classList.remove('is-open', 'is-loaded');
+      el.replaceChildren(button);
+    });
+    button.addEventListener('click', () => {
+      document.querySelectorAll('video').forEach((v) => v.pause());
+      document.querySelectorAll('.spotify.is-open').forEach((o) => o.dispatchEvent(new Event('close-player')));
       const frame = document.createElement('iframe');
       frame.src = el.dataset.src!;
       frame.title = el.dataset.title!;

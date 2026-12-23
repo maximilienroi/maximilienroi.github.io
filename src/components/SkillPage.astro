@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const p: (typeof site.pages)[typeof page] & { closeTitle?: string } = site.pages[page];
+const p: (typeof site.pages)[typeof page] & { closeTitle?: string; metaTitle?: string; mailLabel?: string; mailSubject?: string } = site.pages[page];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const hasCv = existsSync(`${process.cwd()}/public/${site.cv.file}`);
 const media = railMedia[p.media] ?? [];
@@ -21,7 +21,7 @@ const i = skills.findIndex((s) => s.key === page);
 const next = skills[(i + 1) % skills.length];
 ---
 
-<Shell title={`${p.title}, ${site.name}`} description={p.description} current={`${page}/`}>
+<Shell title={`${p.metaTitle ?? p.title}, ${site.name}`} description={p.description} current={`${page}/`}>
   <header class="lead">
     <h1 class="lead-title">{p.title}</h1>
     <div class="lead-text">
@@ -49,7 +49,11 @@ const next = skills[(i + 1) % skills.length];
     <h2 class="close-title" id="close-title">{p.closeTitle ?? site.home.openTitle}</h2>
     <p class="close-text">{p.close}</p>
     <div class="close-actions">
-      <CopyEmail email={site.email} label={site.ui.copyEmail} done={site.ui.copied} solid />
+      {p.mailLabel ? (
+        <a class="button button--solid" href={`mailto:${site.email}?subject=${encodeURIComponent(p.mailSubject ?? '')}`}>{p.mailLabel}</a>
+      ) : (
+        <CopyEmail email={site.email} label={site.ui.copyEmail} done={site.ui.copied} solid />
+      )}
       {hasCv && <a class="button" href={`${base}${site.cv.file}`} download>{site.cv.label}</a>}
     </div>
   </section>

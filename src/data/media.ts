@@ -11,7 +11,6 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/media/*.{
 const img = (name: string) => images[`../assets/media/${name}`]?.default;
 
 const mask = img('maxro-mask.jpg');
-const drawing = img('maxro-drawing.jpg');
 const atThePiano = img('max-at-the-piano.jpg');
 const childStage = img('max-piano-child-stage.jpg');
 const childShowroom = img('max-piano-child-showroom.jpg');
@@ -83,19 +82,8 @@ const homeMediaAll: Media[] = [
 
 // Shown under each section's title, in the left column.
 const railMediaAll: Record<string, Media[]> = {
-  production: [
-    {
-      kind: 'image',
-      image: mask,
-      alt: 'Maximilien as MAXRØ, wearing his mask, in front of a painted wall',
-    },
-    {
-      kind: 'image',
-      image: drawing,
-      alt: 'The MAXRØ drawing: a head crossed out with a black X, drawn in ink',
-      caption: 'MAXRØ',
-    },
-  ],
+  // Waiting for a photo of Max recording or mixing; no empty box is shown.
+  production: [],
   piano: [
     {
       kind: 'image',
@@ -108,6 +96,13 @@ const railMediaAll: Record<string, Media[]> = {
       poster: pianoVideoPoster,
       alt: 'Maximilien playing a grand piano, filmed from the side',
       caption: 'Patterns in C minor.',
+    },
+    {
+      kind: 'video',
+      src: 'media/session-poison.mp4',
+      poster: sessionPoisonPoster,
+      alt: 'Poison performed on stage at The Session, with Maximilien on keys, a singer and a drummer',
+      caption: 'Poison, live at The Session, with me on keys.',
     },
   ],
   social: [
@@ -158,6 +153,11 @@ const entryMediaAll: Record<string, Media[]> = {
   'MAXRØ': [
     {
       kind: 'image',
+      image: mask,
+      alt: 'Maximilien as MAXRØ, wearing his mask, in front of a painted wall',
+    },
+    {
+      kind: 'image',
       image: mamanCover,
       alt: 'Cover of Maman, je saigne: a painting in red, grey and black',
       caption: 'Cover of Maman, je saigne.',
@@ -199,8 +199,8 @@ const entryMediaAll: Record<string, Media[]> = {
     {
       kind: 'image',
       image: brainGraph,
-      alt: "My external brain shown as a graph in Obsidian, with people's names blurred",
-      caption: 'The graph view in Obsidian.',
+      alt: "My external brain shown as a graph in Obsidian, with the private labels removed",
+      caption: 'The graph view in Obsidian, with private labels removed.',
     },
   ],
   'Runner and waiter': [

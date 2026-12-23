@@ -15,7 +15,7 @@ const { email, label, done, solid = false } = Astro.props;
   data-email={email}
   data-done={done}
 >
-  <span class="copy-label">{label}</span>
+  <span class="copy-label" aria-live="polite">{label}</span>
 </a>
 
 <script>

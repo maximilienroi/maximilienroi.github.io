@@ -14,7 +14,7 @@ function rules(base) {
     [/@uow_musicsociety\b/g, 'https://www.instagram.com/uow_musicsociety/'],
     [/@felt_like_h0me\b/g, 'https://www.instagram.com/felt_like_h0me/'],
     // Platform names, except "Instagram API" and "its Instagram account" (the society's).
-    [/\bSoundCloud\b/g, social.SoundCloud],
+    [/(?<=\bMy )SoundCloud\b/g, social.SoundCloud],
     [/\bSpotify\b(?! API)/g, social.Spotify],
     [/\bTikTok\b(?! API| Studio| Shop)/g, social.TikTok],
     [/\bYouTube\b(?! API| Studio)/g, social.YouTube],
@@ -23,7 +23,7 @@ function rules(base) {
   ].filter(([, url]) => url);
 }
 
-const SKIP = new Set(['a', 'script', 'style', 'title', 'head', 'button', 'textarea', 'svg', 'dt']);
+const SKIP = new Set(['a', 'script', 'style', 'title', 'head', 'button', 'textarea', 'svg', 'dt', 'h3']);
 
 function linkify(html, base) {
   const parts = html.split(/(<[^>]+>)/);
@@ -38,7 +38,7 @@ function linkify(html, base) {
       if (p.startsWith('</')) {
         const idx = stack.lastIndexOf(tag);
         if (idx >= 0) stack.splice(idx);
-      } else if (!p.endsWith('/>') && SKIP.has(tag)) {
+      } else if (!p.endsWith('/>') && (SKIP.has(tag) || /class="[^"]*entry-where/.test(p))) {
         stack.push(tag);
       }
       continue;
